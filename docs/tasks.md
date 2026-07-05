@@ -16,21 +16,21 @@ Rules
 
 ## Repository
 
-- [ ] Initialize Next.js project
+- [x] Initialize Next.js project
 - [ ] Initialize Laravel API
-- [ ] Configure project structure
-- [ ] Configure environment variables
+- [x] Configure project structure
+- [x] Configure environment variables
 - [ ] Configure Git
 
 ## Frontend
 
-- [ ] Install Tailwind CSS
-- [ ] Install shadcn/ui
-- [ ] Configure App Router
-- [ ] Configure TypeScript
-- [ ] Configure React Query
-- [ ] Configure Axios
-- [ ] Configure PWA
+- [x] Install Tailwind CSS
+- [x] Install shadcn/ui
+- [x] Configure App Router
+- [x] Configure TypeScript
+- [x] Configure React Query
+- [x] Configure Axios
+- [x] Configure PWA
 
 ## Backend
 
@@ -48,7 +48,7 @@ Rules
 ## Admin
 
 - [ ] Google Login
-- [ ] NextAuth configuration
+- [x] NextAuth configuration
 - [ ] Protected admin routes
 - [ ] Logout
 

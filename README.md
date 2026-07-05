@@ -5,8 +5,9 @@ Progressive Web Application (PWA) for karaoke session management. The frontend i
 ## Project Overview
 
 The application is organized as two separate apps:
-- `ikaraoke-ui/` handles the PWA experience, session UI, and authentication flows.
-- `ikaraoke-api/` provides the Laravel backend and API layer.
+
+- `web/` handles the PWA experience, session UI, and authentication flows.
+- `api/` provides the Laravel backend and API layer.
 
 This repository-level README gives the main setup and workflow. See [AGENTS.md](AGENTS.md) for contributor-specific guidance used by automated agents and humans working in this repo.
 
@@ -22,6 +23,7 @@ This repository-level README gives the main setup and workflow. See [AGENTS.md](
 ## Tech Stack
 
 **Frontend**
+
 - Next.js
 - TypeScript
 - Tailwind CSS
@@ -30,6 +32,7 @@ This repository-level README gives the main setup and workflow. See [AGENTS.md](
 - React Query
 
 **Backend**
+
 - Laravel
 - PHP 8.3
 - PHPUnit
@@ -41,7 +44,7 @@ This repository-level README gives the main setup and workflow. See [AGENTS.md](
 ```text
 .
 ├── AGENTS.md
-├── ikaraoke-api/
+├── api/
 │   ├── app/
 │   ├── bootstrap/
 │   ├── config/
@@ -50,7 +53,7 @@ This repository-level README gives the main setup and workflow. See [AGENTS.md](
 │   ├── resources/
 │   ├── routes/
 │   └── tests/
-└── ikaraoke-ui/
+└── web/
     ├── app/
     ├── public/
     ├── next.config.ts
@@ -61,15 +64,19 @@ This repository-level README gives the main setup and workflow. See [AGENTS.md](
 ## Getting Started
 
 1. Install backend dependencies:
+
 ```bash
-cd ikaraoke-api
+cd api
 composer install
 ```
+
 2. Install frontend dependencies:
+
 ```bash
-cd ../ikaraoke-ui
+cd ../web
 npm install
 ```
+
 3. Set up environment files as described below.
 4. Run the backend and frontend in separate terminals.
 
@@ -78,32 +85,38 @@ npm install
 Use local, uncommitted environment files only.
 
 **Backend**
-- Copy `ikaraoke-api/.env.example` to `ikaraoke-api/.env`.
+
+- Copy `api/.env.example` to `api/.env`.
 - Fill in the usual Laravel values such as application URL, database connection, cache/session settings, and mail settings as needed.
 - Generate the app key after the `.env` file is in place:
+
 ```bash
-cd ikaraoke-api
+cd api
 php artisan key:generate
 ```
 
 **Frontend**
-- Add any required local-only settings in `ikaraoke-ui/.env.local` if your NextAuth or API integration needs them.
+
+- Add any required local-only settings in `web/.env.local` if your NextAuth or API integration needs them.
 - Do not commit secrets or environment-specific credentials.
 
 ## Running the Frontend
 
 ```bash
-cd ikaraoke-ui
+cd web
 npm run dev
 ```
 
 - Local development server: `http://localhost:3000`
 - Production build:
+
 ```bash
 npm run build
 npm run start
 ```
+
 - Lint the frontend:
+
 ```bash
 npm run lint
 ```
@@ -111,18 +124,21 @@ npm run lint
 ## Running the Backend
 
 For first-time setup, Laravel provides a combined setup command:
+
 ```bash
-cd ikaraoke-api
+cd api
 composer run setup
 ```
 
 For day-to-day development:
+
 ```bash
-cd ikaraoke-api
+cd api
 composer run dev
 ```
 
 Other useful commands:
+
 ```bash
 composer run test
 ```
@@ -135,8 +151,7 @@ composer run test
 - Keep changes scoped to the relevant app unless a cross-cutting update is required.
 - Do not invent API endpoints, routes, or database schema in documentation.
 - Run the relevant checks before opening a pull request:
-  - `cd ikaraoke-api && composer run test`
-  - `cd ikaraoke-ui && npm run lint`
-  - `cd ikaraoke-ui && npm run build`
+  - `cd api && composer run test`
+  - `cd web && npm run lint`
+  - `cd web && npm run build`
 - Include screenshots or short clips for UI changes when helpful.
-
